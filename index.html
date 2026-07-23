@@ -191,6 +191,9 @@
 </head>
 
 <body>
+    <audio id="muzik" loop>
+    <source src="Mor-Ve-Otesi-Cambaz (1).mp3" type="audio/mpeg">
+    </audio>
 
     <button id="yeniden" onclick="location.reload()">
 
@@ -235,6 +238,15 @@
     </div>
 
     <script>
+        const muzik = document.getElementById("muzik");
+
+document.body.addEventListener(
+    "click",
+    () => {
+        muzik.play();
+    },
+    { once: true }
+);
 
         let saniye = 25;
 
