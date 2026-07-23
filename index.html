@@ -1,63 +1,345 @@
-
 <!DOCTYPE html>
 <html lang="tr">
+
 <head>
+
     <meta charset="UTF-8">
-    <title>Soru</title>
+
+    <title>Görevden Kurtul Bilmecesi</title>
 
     <style>
+
         body {
+
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
             font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            overflow: hidden;
+
+        }
+
+        #yeniden {
+
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+
+        }
+
+        #yeniden:hover {
+
+            transform: scale(1.1);
+
+        }
+
+        .kart {
+
+            width: 85%;
+            max-width: 500px;
+            padding: 35px;
             text-align: center;
-            margin-top: 120px;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            color: white;
+            box-shadow: 0 0 35px rgba(0, 0, 0, 0.5);
+
+        }
+
+        h1 {
+
+            margin-top: 0;
+            font-size: 34px;
+
         }
 
         #soru {
+
             font-size: 28px;
-            margin-bottom: 30px;
+            margin: 30px 0;
+
         }
 
         #sayac {
-            font-size: 40px;
+
+            font-size: 80px;
             font-weight: bold;
+            animation: nabiz 1s infinite;
+
+        }
+
+        @keyframes nabiz {
+
+            50% {
+
+                transform: scale(1.08);
+
+            }
+
+        }
+
+        #bekle {
+
+            margin-top: 15px;
+            color: #cbd5e1;
+
+        }
+
+        button {
+
+            margin-top: 25px;
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+
+        }
+
+        button:hover {
+
+            transform: scale(1.08);
+
+        }
+
+        #buton {
+
+            display: none;
+
         }
 
         #cevap {
-            margin-top: 30px;
-            font-size: 24px;
+
             display: none;
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.12);
+            font-size: 22px;
+
         }
+
+        .kirmizi {
+
+            color: red;
+            animation: titresim 0.25s infinite;
+
+        }
+
+        @keyframes titresim {
+
+            0% {
+
+                transform: translateX(-2px);
+
+            }
+
+            50% {
+
+                transform: translateX(2px);
+
+            }
+
+            100% {
+
+                transform: translateX(-2px);
+
+            }
+
+        }
+
+        #konfeti {
+
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 50px;
+            animation: dus 2s linear forwards;
+
+        }
+
+        @keyframes dus {
+
+            from {
+
+                top: -100px;
+
+            }
+
+            to {
+
+                top: 80%;
+
+            }
+
+        }
+
     </style>
+
 </head>
+
 <body>
 
-    <div id="soru">
-        Uyuduğumuzda su dökülünce niye kalkarız?
-    </div>
+    <button id="yeniden" onclick="location.reload()">
 
-    <div id="sayac">25</div>
+        🔄 Yeniden Başlat
 
-    <div id="cevap">
-        Çünkü suyun kaldırma kuvveti vardır.
+    </button>
+
+    <div class="kart">
+
+        <h1>😛 Görevden Kurtul Bilmecesi</h1>
+
+        <div id="soru">
+
+            Uyuduğumuzda su dökülünce niye kalkarız?
+
+        </div>
+
+        <div id="sayac">
+
+            25
+
+        </div>
+
+        <div id="bekle">
+
+            Cevabı öğrenmek için bekle...
+
+        </div>
+
+        <button id="buton">
+
+            Cevabı Gör
+
+        </button>
+
+        <div id="cevap">
+
+            Çünkü suyun kaldırma kuvveti vardır.
+
+        </div>
+
     </div>
 
     <script>
+
         let saniye = 25;
 
         const sayac = document.getElementById("sayac");
+        const buton = document.getElementById("buton");
         const cevap = document.getElementById("cevap");
+        const bekle = document.getElementById("bekle");
+
+        const baslangicMuzigi = new Audio(
+            "https://actions.google.com/sounds/v1/ambiences/wind_whistling.ogg"
+        );
+
+        const heyecanMuzigi = new Audio(
+            "https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg"
+        );
+
+        const patlamaSesi = new Audio(
+            "https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg"
+        );
+
+        baslangicMuzigi.loop = true;
+
+        document.body.addEventListener(
+            "click",
+            () => {
+
+                baslangicMuzigi.play();
+
+            },
+            { once: true }
+        );
 
         const zamanlayici = setInterval(() => {
+
             saniye--;
+
             sayac.textContent = saniye;
 
-            if (saniye <= 0) {
-                clearInterval(zamanlayici);
-                sayac.style.display = "none";
-                cevap.style.display = "block";
+            if (saniye <= 10) {
+
+                sayac.classList.add("kirmizi");
+
+                baslangicMuzigi.volume = 0.2;
+
             }
+
+            if (saniye <= 5 && saniye > 0) {
+
+                heyecanMuzigi.currentTime = 0;
+
+                heyecanMuzigi.play();
+
+            }
+
+            if (saniye <= 3 && saniye > 0) {
+
+                bekle.textContent = "⚠️ Cevap geliyor!";
+
+                if (navigator.vibrate) {
+
+                    navigator.vibrate(200);
+
+                }
+
+            }
+
+            if (saniye <= 0) {
+
+                clearInterval(zamanlayici);
+
+                sayac.style.display = "none";
+
+                bekle.textContent = "⏰ Süre doldu!";
+
+                buton.style.display = "inline-block";
+
+            }
+
         }, 1000);
+
+        buton.onclick = function () {
+
+            patlamaSesi.play();
+
+            heyecanMuzigi.pause();
+
+            baslangicMuzigi.pause();
+
+            buton.style.display = "none";
+
+            cevap.style.display = "block";
+
+            document.body.insertAdjacentHTML(
+                "beforeend",
+                `
+                <div id="konfeti">
+                    🎉 🎊 ✨ 🎉 🎊 ✨ 🎉 🎊
+                </div>
+                `
+            );
+
+        };
+
     </script>
 
 </body>
+
 </html>
